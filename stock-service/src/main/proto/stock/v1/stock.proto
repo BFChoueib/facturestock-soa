@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+// The version (v1) is part of the package: a future breaking change becomes v2
+// and v1 clients keep working. Inside v1 we only ADD fields (new numbers),
+// we never reuse or renumber an existing field.
+package facturestock.stock.v1;
+
+option java_multiple_files = true;
+option java_package = "com.choueib.stock.grpc";
+option java_outer_classname = "StockProto";
+
+service StockService {
+  // Unary: quantity in stock of one product.
+  // Errors: NOT_FOUND if the product has no stock record.
+  rpc GetStock (GetStockRequest) returns (StockLevel);
+
+  // Unary: create or replace the quantity of one product.
+  // Errors: INVALID_ARGUMENT if the quantity is negative.
+  rpc SetStock (SetStockRequest) returns (StockLevel);
+
+  // Unary: remove quantities for several products, all or nothing.
+  // Errors: INVALID_ARGUMENT (empty list or quantity <= 0), NOT_FOUND (unknown product),
+  //         FAILED_PRECONDITION (not enough stock).
+  rpc ReserveStock (ReserveStockRequest) returns (ReserveStockResponse);
+
+  // Unary: give quantities back (compensation if the invoice could not be saved).
+  rpc ReleaseStock (ReserveStockRequest) returns (ReserveStockResponse);
+
+  // Server streaming: sends every stock level, one message per product.
+  rpc StreamStockLevels (StreamStockLevelsRequest) returns (stream StockLevel);
+}
+
+message GetStockRequest {
+  int64 product_id = 1;
+}
+
+message SetStockRequest {
+  int64 product_id = 1;
+  int32 quantity = 2;
+}
+
+message StockLevel {
+  int64 product_id = 1;
+  int32 quantity = 2;
+}
+
+message StockItem {
+  int64 product_id = 1;
+  int32 quantity = 2;
+}
+
+message ReserveStockRequest {
+  // Free text used only in logs (for example the client id), helps tracing.
+  string reference = 1;
+  repeated StockItem items = 2;
+}
+
+message ReserveStockResponse {
+  // New quantity of every product touched by the request.
+  repeated StockLevel remaining = 1;
+}
+
+message StreamStockLevelsRequest {
+  // When true, only products with quantity <= threshold are sent.
+  bool low_stock_only = 1;
+  int32 threshold = 2;
+}
