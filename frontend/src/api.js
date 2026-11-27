@@ -27,7 +27,7 @@ async function request(path, options = {}) {
 
   const res = await fetch(`${API}${path}`, { ...options, headers });
 
-  if (res.status === 401 && path !== "/auth/login") {
+  if (res.status === 401 && path !== "/v1/auth/login") {
     clearSession();
     window.location.href = "/login";
     throw new Error("Session expired");
@@ -58,18 +58,18 @@ function send(method, body) {
 
 // Auth
 export const login = (username, password) =>
-  request("/auth/login", send("POST", { username, password }));
+  request("/v1/auth/login", send("POST", { username, password }));
 
 // Clients
-export const getClients = () => request("/clients");
-export const addClient = (client) => request("/clients", send("POST", client));
-export const deleteClient = (id) => request(`/clients/${id}`, { method: "DELETE" });
+export const getClients = () => request("/v1/clients");
+export const addClient = (client) => request("/v1/clients", send("POST", client));
+export const deleteClient = (id) => request(`/v1/clients/${id}`, { method: "DELETE" });
 
 // Products
-export const getProducts = () => request("/products");
-export const addProduct = (product) => request("/products", send("POST", product));
-export const deleteProduct = (id) => request(`/products/${id}`, { method: "DELETE" });
+export const getProducts = () => request("/v1/products");
+export const addProduct = (product) => request("/v1/products", send("POST", product));
+export const deleteProduct = (id) => request(`/v1/products/${id}`, { method: "DELETE" });
 
 // Invoices
-export const getInvoices = () => request("/invoices");
-export const createInvoice = (invoice) => request("/invoices", send("POST", invoice));
+export const getInvoices = () => request("/v1/invoices");
+export const createInvoice = (invoice) => request("/v1/invoices", send("POST", invoice));
