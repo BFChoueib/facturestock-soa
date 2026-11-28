@@ -104,6 +104,8 @@ services:
   invoice-service:                    # REST (reached through the gateway only)
     build: ./invoice-service/facturestock
     environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in the .env file}
       SERVER_PORT: "8080"
       DB_URL: jdbc:postgresql://invoice-db:5432/facturestock
       DB_USERNAME: postgres
