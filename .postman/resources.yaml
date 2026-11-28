@@ -2,8 +2,39 @@
 workspace:
   id: 24c9e89e-85da-435b-8038-7aee9e4c6abc
 
-# All resources in the `postman/` folder are automatically registered in Local View.
-# Point to additional files outside the `postman/` folder to register them individually. Example:
-#localResources:
-#  collections:
-#    - ../tests/E2E Test Collection/
+localResources:
+  specs:
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/binlog/v1/binarylog.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/channelz/v1/channelz.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/health/v1/health.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/reflection/v1alpha/reflection.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/cloud/audit/audit_log.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/cloud/extended_operations.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/cloud/location/locations.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/geo/type/viewport.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/logging/type/http_request.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/longrunning/operations.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/rpc/code.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/rpc/context/attribute_context.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/type/calendar_period.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/9c566cfc0d51cd0c53b86e1c365d61cf/google/protobuf/any.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/classes/stock/v1/stock.proto
+    - ./../D:/projects/facturestock-soa/stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/api/annotations.proto
+resourceNameMappings:
+  specs:
+    - ../stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/binlog/v1/binarylog.proto: binarylog.proto
+    - ../stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/channelz/v1/channelz.proto: channelz.proto
+    - ../stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/health/v1/health.proto: health.proto
+    - ../stock-service/target/protoc-dependencies/f770a669509e56e020812fb4cf113abb/grpc/reflection/v1alpha/reflection.proto: reflection.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/cloud/audit/audit_log.proto: audit_log.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/cloud/extended_operations.proto: extended_operations.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/cloud/location/locations.proto: locations.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/geo/type/viewport.proto: viewport.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/logging/type/http_request.proto: http_request.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/longrunning/operations.proto: operations.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/rpc/code.proto: code.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/rpc/context/attribute_context.proto: attribute_context.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/type/calendar_period.proto: calendar_period.proto
+    - ../stock-service/target/protoc-dependencies/9c566cfc0d51cd0c53b86e1c365d61cf/google/protobuf/any.proto: any.proto
+    - ../stock-service/target/classes/stock/v1/stock.proto: stock.proto
+    - ../stock-service/target/protoc-dependencies/785098a81ed27d41cddb1ff86d58ebce/google/api/annotations.proto: annotations.proto

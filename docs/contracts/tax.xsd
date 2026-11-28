@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Tax service contract, version 1 (the version is part of the namespace).
+  CONTRACT-FIRST: this file is written before any Java code.
+  The WSDL is generated from it by Spring Web Services (URL: /ws/tax.wsdl)
+  and the Java classes are generated from it by the JAXB Maven plugin.
+
+  SOAP Faults (faultcode Client): INVALID_REQUEST, UNKNOWN_TAX_CATEGORY.
+  Any other error is returned as a Server fault.
+  Amounts are in Tunisian dinars with 3 decimals. A rate is a fraction (0.19 = 19 %).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://facturestock.com/tax/v1"
+           targetNamespace="http://facturestock.com/tax/v1"
+           elementFormDefault="qualified">
+
+  <!-- ========== Operation 1: ValidateTaxId ========== -->
+  <xs:element name="ValidateTaxIdRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="taxId" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ValidateTaxIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="taxId" type="xs:string"/>
+        <xs:element name="valid" type="xs:boolean"/>
+        <xs:element name="message" type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- ========== Operation 2: ComputeTax ========== -->
+  <xs:complexType name="TaxableLine">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <!-- amount excluding tax -->
+      <xs:element name="amount" type="xs:decimal"/>
+      <!-- STANDARD, INTERMEDIATE, REDUCED or EXEMPT; STANDARD when missing -->
+      <xs:element name="category" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TaxedLine">
+    <xs:sequence>
+      <xs:element name="description" type="xs:string" minOccurs="0"/>
+      <xs:element name="amountExcludingTax" type="xs:decimal"/>
+      <xs:element name="category" type="xs:string"/>
+      <xs:element name="rate" type="xs:decimal"/>
+      <xs:element name="taxAmount" type="xs:decimal"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="ComputeTaxRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="line" type="tns:TaxableLine" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="ComputeTaxResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="line" type="tns:TaxedLine" maxOccurs="unbounded"/>
+        <xs:element name="totalExcludingTax" type="xs:decimal"/>
+        <xs:element name="totalTax" type="xs:decimal"/>
+        <xs:element name="stampDuty" type="xs:decimal"/>
+        <xs:element name="totalIncludingTax" type="xs:decimal"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
